@@ -119,3 +119,15 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 4. **Sanitize Document Metadata & Suppress Verbose Errors:**
    * Strip internal notes, paths, and operational comments (such as `/Comments` pointing to directory `/XXXX`) from generated PDFs before distribution.
    * Disable verbose SQL/PHP error display in production (`display_errors = Off` in PHP configuration) and log errors securely server-side instead.
+
+
+
+
+
+---
+
+## Author
+
+* **Olakunle Odesanya** — Aspiring SOC Analyst
+* **GitHub:** Lakunsin
+* **LinkedIn:** https://www.linkedin.com/in/olakunle-o-04a51a257
