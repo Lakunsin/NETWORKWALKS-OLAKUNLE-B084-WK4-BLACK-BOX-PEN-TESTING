@@ -64,7 +64,7 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
    ![5_M1_STEP5Pr](5_M1_STEP5Pr.png)
  
 * **Evidence & Proof:**
-  * Hash extraction showed all three files used `$pdf$2*3*128*4294967292*1*32*...` (Standard V2.3 128-bit RC4 encryption).
+  * Hash extraction showed all three files used `$pdf$2*3*128*4294967292*1*32*...` (Standard V2.3 128-bit RC4 encryption).  
      ![6.1_M2_STEP1](6.1_M2_STEP1.png)
      ![6.2_M2_STEP1](6.2_M2_STEP1.png)
      ![6.3_M2_STEP1](6.3_M2_STEP1.png)
