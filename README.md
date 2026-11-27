@@ -80,7 +80,7 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 * **Location:** `patient_report_3.pdf` metadata (`/Comments`) and `medirozahospital.com/XXXXX/mediroza_XXX_backup_20XX.sql`.
 * **Evidence & Proof:**
   * `pdfinfo` on decrypted `patient_report_3.pdf` showed `Author: j.malik` and `Custom Metadata: yes`.
-     ![8.3_M3_STEP3](8.3_M3_STEP3.png)
+     ![8.3_M3_STEP3r](8.3_M3_STEP3r.png)
   
   * Decrypting `patient_report_3.pdf` with `qpdf` and inspecting raw strings revealed object 2 containing: `/Comments (DB backup moved to /XXXX before site migration, do not delete)`.
      ![8.4_M3_STEP4r](8.4_M3_STEP4r.png)
