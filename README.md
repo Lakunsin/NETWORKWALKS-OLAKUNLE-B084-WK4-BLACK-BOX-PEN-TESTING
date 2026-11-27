@@ -24,3 +24,16 @@ An authorized penetration test was conducted against medirozahospital.com to ass
 
 **Overall Risk:** **Critical.** An unauthenticated attacker can bypass patient portal login, crack weak PDF passwords to read sensitive medical results, and download a full SQL database dump containing employee salaries and shareholder ownership details.  
 
+
+## Scope and Methodology
+
+* **Target:** medirozahospital.com (authorized testing across Milestones 1 through 4).
+* **Tools Used:** Web browser with Developer Tools (Inspector, Console, Network, Storage), PDF hash extraction, password-cracking tools (networkwalks.com/password-cracker/), `exiftool`, `pdftotext`, `pdfinfo`, `qpdf`, `strings`, and `grep`.
+* **Approach Taken:**
+  1. **Milestone 1 (Initial Access):** Checked the physical layout of the website—information that is publicly available—and enumerated login portals (`/patient/login.php` and `/staff/login.php`), inspected HTTP headers and session storage, tested input validation and SQL injection authentication bypass, accessed `/patient/portal.php`, and downloaded the three encrypted PDF lab reports.
+  2. **Milestone 2 (Data Extraction):** Extracted encryption hashes from all three PDFs (`patient_report_1.pdf`, `patient_report_2.pdf`, and `patient_report_3.pdf`), ran dictionary attacks against each hash, and opened the decrypted pathology reports.
+  3. **Milestone 3 (Critical Data Exposure):** Inspected PDF metadata and internal PDF objects/strings, followed a directory note, and retrieved the database backup file to extract staff salaries and shareholder records.
+
+Testing was restricted to authorized scope and rules on medirozahospital.com.  
+
+
