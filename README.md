@@ -35,7 +35,7 @@ An authorized penetration test was conducted against medirozahospital.com to ass
   3. **Milestone 3 (Critical Data Exposure):** Inspected PDF metadata and internal PDF objects/strings, followed a directory note, and retrieved the database backup file to extract staff salaries and shareholder records.
 
 Testing was restricted to authorized scope and rules on medirozahospital.com.  
-
+![1_M1_STEP1](1_M1_STEP1.png)
 
 ## Findings and Proof of Exploitation
 
@@ -43,13 +43,16 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 
 * **Location:** `medirozahospital.com/patient/login.php`[cite: 2]
 * **Evidence & Proof:**
-  * Headers on `/patient/login.php` and `/staff/login.php` showed `LiteSpeed` and `PHP/8.2.36`, along with a `PHPSESSID` cookie[cite: 2].
-    * ![1_M1_STEP1](1_M1_STEP1.png)
-    * ![2.1_M1_STEP2P](2.1_M1_STEP2P.png)
-    * ![2.2_M1_STEP2P](2.2_M1_STEP2P.png)
-    * ![2.4_M1_STEP2S](2.4_M1_STEP2S.png)
-  * Submitting input via `POST` to `/patient/login.php` returned `Warning: mysqli_query(): You have an error in your SQL syntax... near "''" at line 1`[cite: 2], whereas `/staff/login.php` returned `Invalid username or password`[cite: 2].
-    * ![3.1_M1_STEP3P](3.1_M1_STEP3P.png)
-    * ![3.2_M1_STEP3S](3.2_M1_STEP3S.png)
-  * Submitting SQL injection authentication-bypass payloads in the username field resulted in a `302 POST` redirect to `/patient/portal.php` (`200 GET`), granting access to **My lab reports** and exposing three encrypted pathology PDFs (`patient_report_1.pdf`, `patient_report_2.pdf`, `patient_report_3.pdf`)[cite: 2].
-    * ![4_M1_STEP4P](4_M1_STEP4P.png)
+  * Headers on `/patient/login.php` and `/staff/login.php` showed `LiteSpeed` and `PHP/8.2.36`, along with a `PHPSESSID` cookie    
+    ![2.1_M1_STEP2P](2.1_M1_STEP2P.png)
+    ![2.2_M1_STEP2P](2.2_M1_STEP2P.png)
+    ![2.4_M1_STEP2S](2.4_M1_STEP2S.png)
+    
+  * Submitting input via `POST` to `/patient/login.php` returned `Warning: mysqli_query(): You have an error in your SQL syntax... near "''" at line 1`,  
+    ![3.1_M1_STEP3P](3.1_M1_STEP3P.png)
+
+    whereas `/staff/login.php` returned `Invalid username or password`.
+    ![3.2_M1_STEP3S](3.2_M1_STEP3S.png)
+    
+  * Submitting SQL injection authentication-bypass payloads in the username field resulted in a `302 POST` redirect to `/patient/portal.php` (`200 GET`), granting access to **My lab reports** and exposing three encrypted pathology PDFs (`patient_report_1.pdf`, `patient_report_2.pdf`, `patient_report_3.pdf`)
+    ![4_M1_STEP4P](4_M1_STEP4P.png)
