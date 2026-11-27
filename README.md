@@ -14,6 +14,7 @@
 > **NOTE:** This is for educational purposes only
 
 
+
 ## Executive Summary
 
 An authorized penetration test was conducted against medirozahospital.com to assess authentication controls, data protection on exposed patient records, and backup/metadata exposure. Testing progressed through three technical milestones (Initial Access, Data Extraction, and Critical Data Exposure).
@@ -23,6 +24,7 @@ An authorized penetration test was conducted against medirozahospital.com to ass
 * **Metadata Clue & Unauthenticated SQL Backup Exposure:** Custom PDF metadata in `patient_report_3.pdf` revealed a migration note pointing to a backup directory (`/XXXX`), where an index listing exposed `mediroza_XXXX_backup_20XX.sql` containing 30 staff salary records and 10 shareholder records.
 
 **Overall Risk:** **Critical.** An unauthenticated attacker can bypass patient portal login, crack weak PDF passwords to read sensitive medical results, and download a full SQL database dump containing employee salaries and shareholder ownership details.  
+
 
 
 ## Scope and Methodology
@@ -36,6 +38,8 @@ An authorized penetration test was conducted against medirozahospital.com to ass
 
 Testing was restricted to authorized scope and rules on medirozahospital.com.  
 ![1_M1_STEP1](1_M1_STEP1.png)
+
+
 
 ## Findings and Proof of Exploitation
 
@@ -94,6 +98,7 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
     * `shareholders` (10 shareholders with share percent, shares held, and share class — Ordinary and Preferential shares).
 
 
+
 ## Risk Rating
 
 | Finding | Risk Rating | Justification |
@@ -103,6 +108,7 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 | **Weak PDF Encryption & Guessable Passwords** | **High** | Standard 128-bit RC4 PDF encryption paired with common/default passwords allows unauthorized reading of confidential medical lab reports. |
 | **Sensitive Operational Note in PDF Metadata (`patient_report_3.pdf`)** | **Medium** | Embedding an internal migration path (`/XXXX`) in document metadata aids reconnaissance and chaining into higher-impact data exposure. |
 | **Verbose PHP/SQL Error & Directory Listing Disclosure** | **Low–Medium** | Exposing `mysqli_query()` syntax errors, `PHP/8.2.36` version headers, and `/XXXX/` directory indexing leaks implementation details that assist attackers. |
+
 
 
 ## Recommendations and Remediation
@@ -124,7 +130,8 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 
 
 
----
+
+
 
 ## Author
 
