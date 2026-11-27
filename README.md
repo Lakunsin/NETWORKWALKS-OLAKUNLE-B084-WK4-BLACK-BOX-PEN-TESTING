@@ -74,3 +74,19 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
      ![7.2_M2_STEP2r](7.2_M2_STEP2r.png)
      ![7.3_M2_STEP2r](7.3_M2_STEP2r.png)
    
+
+### 3: Sensitive Metadata Note & Unauthenticated SQL Backup Exposure (Milestone 3)
+
+* **Location:** `patient_report_3.pdf` metadata (`/Comments`) and `medirozahospital.com/XXXXX/mediroza_XXX_backup_20XX.sql`.
+* **Evidence & Proof:**
+  * `pdfinfo` on decrypted `patient_report_3.pdf` showed `Author: j.malik` and `Custom Metadata: yes`.
+     ![8.3_M3_STEP3](8.3_M3_STEP3.png)
+  
+  * Decrypting `patient_report_3.pdf` with `qpdf` and inspecting raw strings revealed object 2 containing: `/Comments (DB backup moved to /XXXX before site migration, do not delete)`.
+     ![8.4_M3_STEP4r](8.4_M3_STEP4r.png)
+  
+  * Accessing `medirozahospital.com/XXXXX/` revealed `mediroza_XXX_backup_20XX.sql` (Mediroza hospital database).
+     ![8.5.1_M3_STEP5](8.5.1_M3_STEP5.png)
+   
+
+    
