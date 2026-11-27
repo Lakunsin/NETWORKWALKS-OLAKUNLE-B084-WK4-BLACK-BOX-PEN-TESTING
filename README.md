@@ -88,5 +88,34 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
   * Accessing `medirozahospital.com/XXXXX/` revealed `mediroza_XXX_backup_20XX.sql` (Mediroza hospital database).
      ![8.5.1_M3_STEP5](8.5.1_M3_STEP5.png)
    
-
     
+* The SQL dump exposed two full tables:
+    * `staff` (30 employees with job titles, departments, emails, phone numbers, national IDs, monthly salary, and join dates).
+    * `shareholders` (10 shareholders with share percent, shares held, and share class — Ordinary and Preferential shares).
+
+
+## Risk Rating
+
+| Finding | Risk Rating | Justification |
+| :--- | :--- | :--- |
+| **Unauthenticated SQL Backup Exposure (`/XXXX/mediroza_XXX_backup_20XX.sql`)** | **Critical** | Directly exposes a complete SQL dump of employee salaries, national IDs, contact details, and shareholder holdings without authentication. |
+| **SQL Injection Authentication Bypass (`/patient/login.php`)** | **Critical** | Allows unauthenticated attackers to bypass login controls and reach restricted patient portal records via unsanitized SQL input. |
+| **Weak PDF Encryption & Guessable Passwords** | **High** | Standard 128-bit RC4 PDF encryption paired with common/default passwords allows unauthorized reading of confidential medical lab reports. |
+| **Sensitive Operational Note in PDF Metadata (`patient_report_3.pdf`)** | **Medium** | Embedding an internal migration path (`/XXXX`) in document metadata aids reconnaissance and chaining into higher-impact data exposure. |
+| **Verbose PHP/SQL Error & Directory Listing Disclosure** | **Low–Medium** | Exposing `mysqli_query()` syntax errors, `PHP/8.2.36` version headers, and `/XXXX/` directory indexing leaks implementation details that assist attackers. |
+
+
+## Recommendations and Remediation
+
+1. **Remove Exposed Backups & Disable Directory Indexing:**
+   * Immediately remove `mediroza_XXX_backup_20XX.sql` and any legacy migration files from web-accessible directories (store backups offline or in restricted, encrypted storage outside the web root).
+   * Disable directory auto-indexing (`Options -Indexes` / web server equivalent) across the web server.
+2. **Fix SQL Injection & Enforce Strong Authentication:**
+   * Refactor authentication queries in `/patient/login.php` (and verify `/staff/login.php`) to use parameterized prepared statements instead of concatenating user input into `mysqli_query()`.
+   * Enforce per-user authentication, authorization checks on `/patient/portal.php`, and strong password policies.
+3. **Eliminate Guessable Passwords & Upgrade Document Protection:**
+   * Stop using predictable or default passwords for protected reports and use strong, randomly generated per-document secrets delivered over a secure channel.
+   * Consider stronger modern PDF encryption standards or authenticated portal access controls rather than relying on weak/guessable file passwords alone.
+4. **Sanitize Document Metadata & Suppress Verbose Errors:**
+   * Strip internal notes, paths, and operational comments (such as `/Comments` pointing to directory `/XXXX`) from generated PDFs before distribution.
+   * Disable verbose SQL/PHP error display in production (`display_errors = Off` in PHP configuration) and log errors securely server-side instead.
