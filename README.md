@@ -41,7 +41,7 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
 
 ### 1: SQL Injection Authentication Bypass on Patient Portal (Milestone 1)
 
-* **Location:** `medirozahospital.com/patient/login.php`[cite: 2]
+* **Location:** `medirozahospital.com/patient/login.php`
 * **Evidence & Proof:**
   * Headers on `/patient/login.php` and `/staff/login.php` showed `LiteSpeed` and `PHP/8.2.36`, along with a `PHPSESSID` cookie    
     ![2.1_M1_STEP2P](2.1_M1_STEP2P.png)
@@ -56,3 +56,21 @@ Testing was restricted to authorized scope and rules on medirozahospital.com.
     
   * Submitting SQL injection authentication-bypass payloads in the username field resulted in a `302 POST` redirect to `/patient/portal.php` (`200 GET`), granting access to **My lab reports** and exposing three encrypted pathology PDFs (`patient_report_1.pdf`, `patient_report_2.pdf`, `patient_report_3.pdf`)
     ![4_M1_STEP4P](4_M1_STEP4P.png)
+
+
+### 2: Weak PDF Encryption & Cracked Passwords on Patient Lab Reports (Milestone 2)
+
+* **Location:** Downloaded all three patient pathology PDFs locally.
+   ![5_M1_STEP5Pr](5_M1_STEP5Pr.png)
+ 
+* **Evidence & Proof:**
+  * Hash extraction showed all three files used `$pdf$2*3*128*4294967292*1*32*...` (Standard V2.3 128-bit RC4 encryption).
+    * ![6.1_M2_STEP1](6.1_M2_STEP1.png)
+    * ![6.2_M2_STEP1](6.2_M2_STEP1.png)
+    * ![6.3_M2_STEP1](6.3_M2_STEP1.png)
+      
+  * Dictionary attacks cracked all three passwords.
+    * ![7.1_M2_STEP2r](7.1_M2_STEP2r.png)
+    * ![7.2_M2_STEP2r](7.2_M2_STEP2r.png)
+    * ![7.3_M2_STEP2r](7.3_M2_STEP2r.png)
+   
